@@ -2,6 +2,7 @@ package com.fooddelivery.food_delivery_api.domain.order;
 
 import com.fooddelivery.food_delivery_api.domain.OrderStatus;
 import com.fooddelivery.food_delivery_api.domain.customer.Customer;
+import com.fooddelivery.food_delivery_api.domain.driver.Driver;
 import com.fooddelivery.food_delivery_api.domain.restaurant.Restaurant;
 import jakarta.persistence.*;
 import lombok.*;
@@ -30,10 +31,12 @@ public class Order {
     @JoinColumn(name = "restaurant_id", nullable = false)
     private Restaurant restaurant;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "driver_id")
+    private Driver driver;
+
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
     private List<OrderItem> items;  // Your list maps here
-
-    //private Driver DriverId;
 
     // Delivery address: row in the addresses table.
     private Long addressId;
@@ -50,5 +53,9 @@ public class Order {
     public void setOrderItem(List<OrderItem> items) {
         this.items = items;
         items.forEach(item -> item.setOrder(this));
+    }
+
+    public void updateOrderColoumnDriverId(Driver driver) {
+        this.driver = driver;
     }
 }

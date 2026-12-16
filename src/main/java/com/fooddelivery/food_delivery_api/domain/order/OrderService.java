@@ -3,6 +3,7 @@ package com.fooddelivery.food_delivery_api.domain.order;
 import com.fooddelivery.food_delivery_api.domain.OrderStatus;
 import com.fooddelivery.food_delivery_api.domain.customer.Customer;
 import com.fooddelivery.food_delivery_api.domain.customer.CustomerRepository;
+import com.fooddelivery.food_delivery_api.domain.driver.LocateDriverNearbyEvent;
 import com.fooddelivery.food_delivery_api.domain.restaurant.Restaurant;
 import com.fooddelivery.food_delivery_api.domain.restaurant.RestaurantRepository;
 import com.fooddelivery.food_delivery_api.domain.restaurant.RestaurantStatus;
@@ -11,6 +12,7 @@ import com.fooddelivery.food_delivery_api.menu.MenuRepository;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.ValidationException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,17 +32,21 @@ public class OrderService {
     private final MenuRepository menuRepository;
 
     private final CustomerRepository customerRepository;
+    //This can later be improved with another technology when i turn this project into multi services, the event.
+    private final ApplicationEventPublisher eventPublisher;
 
     public OrderService(
             OrderRepository orderRepository,
             RestaurantRepository restaurantRepository,
             MenuRepository menuRepository,
-            CustomerRepository customerRepository
+            CustomerRepository customerRepository,
+            ApplicationEventPublisher eventPublisher
     ) {
         this.orderRepository = orderRepository;
         this.restaurantRepository = restaurantRepository;
         this.menuRepository = menuRepository;
         this.customerRepository = customerRepository;
+        this.eventPublisher = eventPublisher;
     }
 
     @Transactional
@@ -79,7 +85,13 @@ public class OrderService {
 
         order.setOrderItem(orderItems);
 
-        return orderRepository.save(order);
+        Order savedOrder = orderRepository.save(order);
+
+        eventPublisher.publishEvent(
+                new LocateDriverNearbyEvent(savedOrder.getId(), restaurant.getId())
+        );
+
+        return savedOrder;
     }
 
 

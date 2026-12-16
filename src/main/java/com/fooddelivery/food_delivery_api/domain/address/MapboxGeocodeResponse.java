@@ -9,7 +9,15 @@ public record MapboxGeocodeResponse(List<MapboxFeature> features) {
 }
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-record MapboxFeature(String id, MapboxProperties properties) {
+record MapboxRetrieveResponse(List<MapboxFeature> features) {
+}
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+record MapboxFeature(String id, MapboxGeometry geometry, MapboxProperties properties) {
+}
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+record MapboxGeometry(List<Double> coordinates) {
 }
 
 @JsonIgnoreProperties(ignoreUnknown = true)

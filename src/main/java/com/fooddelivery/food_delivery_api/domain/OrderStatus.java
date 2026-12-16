@@ -4,5 +4,7 @@ package com.fooddelivery.food_delivery_api.domain;
 public enum OrderStatus {
     PENDING,
     ACCEPTED,
-    REJECTED
+    REJECTED,
+    SEARCHING,
+    DELIVERED
 }

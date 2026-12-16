@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 public class Restaurant {
-
+    //TODO: Operation hours
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
