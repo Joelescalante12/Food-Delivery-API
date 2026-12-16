@@ -3,6 +3,7 @@ package com.fooddelivery.food_delivery_api.domain.customer;
 
 
 import com.fooddelivery.food_delivery_api.domain.order.Order;
+import com.fooddelivery.food_delivery_api.domain.user.User;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -25,9 +26,10 @@ public class Customer {
 
     private String lastName;
 
-    private String email;
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_id", nullable = false, unique = true)
+    private User user;
 
-    private String phone;
     // User can have an address because this way we can show him restaurants nearby.
     // Points to the row in the addresses table (the Mapbox id lives there).
     private Long addressId;
@@ -40,8 +42,6 @@ public class Customer {
     public Customer(CreateCustomerRequest data) {
         this.firstName = data.firstName();
         this.lastName = data.lastName();
-        this.email = data.email();
-        this.phone = data.phone();
 
         this.isActive = true; // Default active state for new customers
     }

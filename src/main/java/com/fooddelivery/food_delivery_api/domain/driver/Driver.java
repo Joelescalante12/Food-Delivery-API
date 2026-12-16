@@ -1,5 +1,6 @@
 package com.fooddelivery.food_delivery_api.domain.driver;
 
+import com.fooddelivery.food_delivery_api.domain.user.User;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -18,6 +19,10 @@ public class Driver {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
 
     private Long id;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", unique = true)
+    private User user;
 
 //    @Column(nullable = false, unique = true)
 //    private Long userId;

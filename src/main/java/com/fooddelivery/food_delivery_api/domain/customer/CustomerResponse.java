@@ -14,8 +14,8 @@ public record CustomerResponse(
                 customer.getId(),
                 customer.getFirstName(),
                 customer.getLastName(),
-                customer.getEmail(),
-                customer.getPhone(),
+                customer.getUser().getEmail(),
+                customer.getUser().getPhoneNumber(),
                 customer.getAddressId(),
                 customer.getIsActive()
         );

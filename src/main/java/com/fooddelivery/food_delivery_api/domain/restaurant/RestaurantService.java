@@ -4,9 +4,10 @@ import com.fooddelivery.food_delivery_api.domain.address.AddressEntityType;
 import com.fooddelivery.food_delivery_api.domain.address.AddressService;
 import com.fooddelivery.food_delivery_api.domain.order.OrderRepository;
 import com.fooddelivery.food_delivery_api.domain.order.OrderResponse;
+import com.fooddelivery.food_delivery_api.domain.user.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -14,21 +15,22 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 @Service
+@RequiredArgsConstructor
 public class RestaurantService {
-    @Autowired
-    RestaurantRepository restaurantRepository;
-
-    @Autowired
-    OrderRepository orderRepository;
-
-    @Autowired
-    AddressService addressService;
+    private final RestaurantRepository restaurantRepository;
+    private final OrderRepository orderRepository;
+    private final AddressService addressService;
+    private final UserRepository userRepository;
 
     @Transactional
-    public RestaurantResponse createRestaurant(@Valid CreateRestaurantRequest data){
+    public RestaurantResponse createRestaurant(@Valid CreateRestaurantRequest data) {
+        var manager = userRepository.findById(data.managerUserId()).orElseThrow(() ->
+                new EntityNotFoundException("Manager user not found: " + data.managerUserId()));
         String mapboxId = addressService.resolveMapboxId(data.address());
 
-        Restaurant saved = restaurantRepository.save(new Restaurant(data));
+        Restaurant restaurant = new Restaurant(data);
+        restaurant.setManagerUser(manager);
+        Restaurant saved = restaurantRepository.save(restaurant);
 
         var address = addressService.create(
                 AddressEntityType.RESTAURANT,

@@ -7,7 +7,8 @@ public record RestaurantResponse(
         String name,
         RestaurantStatus status,
         Long addressId,
-        FulfillmentType fulfillmentType
+        FulfillmentType fulfillmentType,
+        Long managerUserId
 ) {
 
     public RestaurantResponse(Restaurant restaurant) {
@@ -16,7 +17,8 @@ public record RestaurantResponse(
                 restaurant.getName(),
                 restaurant.getStatus(),
                 restaurant.getAddressId(),
-                restaurant.getFulfillmentType()
+                restaurant.getFulfillmentType(),
+                restaurant.getManagerUser() == null ? null : restaurant.getManagerUser().getId()
         );
     }
 

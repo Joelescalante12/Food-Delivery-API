@@ -1,6 +1,7 @@
 package com.fooddelivery.food_delivery_api.domain.restaurant;
 
 import com.fooddelivery.food_delivery_api.domain.OrderStatus;
+import com.fooddelivery.food_delivery_api.domain.user.User;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -21,6 +22,10 @@ public class Restaurant {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "manager_user_id")
+    private User managerUser;
+
     // Points to the row in the addresses table (the Mapbox id lives there).
     private Long addressId;
 
@@ -35,7 +40,6 @@ public class Restaurant {
 
     public Restaurant(CreateRestaurantRequest data) {
         this.name = data.name();
-
         this.status = data.status();
         this.fulfillmentType = data.fulfillmentType();
         this.createdAt = LocalDateTime.now();

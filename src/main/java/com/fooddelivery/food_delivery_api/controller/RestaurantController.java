@@ -4,6 +4,7 @@ import com.fooddelivery.food_delivery_api.domain.order.OrderResponse;
 import com.fooddelivery.food_delivery_api.domain.restaurant.CreateRestaurantRequest;
 import com.fooddelivery.food_delivery_api.domain.restaurant.RestaurantResponse;
 import com.fooddelivery.food_delivery_api.domain.restaurant.RestaurantService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -21,7 +22,7 @@ public class RestaurantController {
     RestaurantService restaurantService;
 
     @PostMapping("/restaurant/create")
-    public ResponseEntity<RestaurantResponse> createRestaurant(@RequestBody CreateRestaurantRequest data, UriComponentsBuilder uriComponentsBuilder){
+    public ResponseEntity<RestaurantResponse> createRestaurant(@Valid @RequestBody CreateRestaurantRequest data, UriComponentsBuilder uriComponentsBuilder){
         var restaurant = restaurantService.createRestaurant(data);
 
         var uri = uriComponentsBuilder.path("/{id}").buildAndExpand(restaurant.id()).toUri();

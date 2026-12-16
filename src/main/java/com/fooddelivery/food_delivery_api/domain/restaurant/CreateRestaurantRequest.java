@@ -8,6 +8,7 @@ public record CreateRestaurantRequest(
        @NotBlank String name,
        @NotNull RecordAddress address,
        @NotNull RestaurantStatus status,
-       @NotNull FulfillmentType fulfillmentType
+       @NotNull FulfillmentType fulfillmentType,
+       @NotNull Long managerUserId
         ) {
 }

@@ -4,6 +4,7 @@ import com.fooddelivery.food_delivery_api.domain.customer.CreateCustomerRequest;
 import com.fooddelivery.food_delivery_api.domain.customer.CustomerResponse;
 import com.fooddelivery.food_delivery_api.domain.customer.CustomerService;
 import com.fooddelivery.food_delivery_api.domain.order.OrderResponse;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -19,7 +20,7 @@ public class CustomerController {
     CustomerService customerService;
 
     @PostMapping("create")
-    public ResponseEntity<CustomerResponse> createCustomer(@RequestBody CreateCustomerRequest data){
+    public ResponseEntity<CustomerResponse> createCustomer(@Valid @RequestBody CreateCustomerRequest data){
         var customer = customerService.createCustomer(data);
 
         return ResponseEntity.status(HttpStatus.CREATED)
